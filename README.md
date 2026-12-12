@@ -35,3 +35,11 @@ Upload v10 first if you have not already. This update never overwrites your post
 
 ## Admin auto-save (v11)
 The admin page now copies what you type to your phone as you go. After a refresh a bar offers your unsaved text to copy and paste back. Pull-to-refresh is switched off in the admin.
+
+## Update v12 (AdSense quality update)
+- Removed the Award Notifications section. Old award links redirect to Opportunities.
+- Home page and "More opportunities" boxes show open opportunities only. The Opportunities page opens on "Open now".
+- No red Expired tags and no result counts. Closed posts stay online with one plain line saying applications have closed.
+- New pages: Contact, Disclaimer, How we verify. About names the co-founders.
+- New optional fields on opportunities: Verified on, Source checked, Scholars Planet Take, Tips and FAQs.
+- New Blog section. The Blog link appears in the menu once you publish the first guide.
