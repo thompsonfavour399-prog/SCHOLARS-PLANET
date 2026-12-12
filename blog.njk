@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Blog | Scholarship and Application Guides | Scholars Planet
+description: Guides and tips from Scholars Planet to help students find opportunities and write stronger applications.
+permalink: /blog/
+bodyClass: page-blog
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Blog</h1>
+    <p>Guides and tips to help you find opportunities and write stronger applications.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      {%- for b in collections.blog %}
+      <article class="card">
+        <div class="card-tags"><span class="chip chip-cat">Guide</span><span class="chip chip-level">{{ b.date | readableDate }}</span></div>
+        <h3 class="card-title"><a href="{{ b.url }}">{{ b.data.title }}</a></h3>
+        <p class="card-text">{{ b.data.summary }}</p>
+        <div class="card-foot"><span class="deadline deadline-free">By {{ b.data.author or "the Scholars Planet team" }}</span><span class="card-link">Read the guide <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </article>
+      {%- else %}
+      <div class="empty">Guides are on the way.</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
