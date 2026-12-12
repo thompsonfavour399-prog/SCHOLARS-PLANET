@@ -1,0 +1,426 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: simple
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  # ---------------------------------------------------------------
+  # OPPORTUNITIES: MANY AT ONCE. One Save = one deploy.
+  # ---------------------------------------------------------------
+  - name: "batch"
+    label: "Opportunities: new posts (many at once)"
+    description: "Add your NEW opportunities here, then press Save once. Older ones live in Opportunities archive. For the WhatsApp-ready list, go to scholarsplanet.com.ng/admin/list/"
+    format: "json"
+    files:
+      - label: "All opportunities: add or edit many, then Save once"
+        name: "all_opportunities"
+        file: "_data/batch.json"
+        fields:
+          - label: "Opportunities"
+            name: "posts"
+            widget: "list"
+            label_singular: "Opportunity"
+            summary: "{{fields.title}} ({{fields.category}})"
+            add_to_top: true
+            collapsed: true
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Web address name (leave empty for new posts. Do not change it later, so the link stays the same)", name: "slug", widget: "string", required: false }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["Scholarship", "Grant", "Fellowship", "Competition", "Skills", "Internship"]
+              - label: "Education level (pick every level that can apply)"
+                name: "level"
+                widget: "select"
+                multiple: true
+                min: 1
+                options: ["Undergraduate", "Postgraduate", "High School"]
+                default: ["Undergraduate"]
+              - { label: "Date posted", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Application deadline (leave empty if there is no fixed deadline)", name: "deadline", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "Short summary (shown on the cards)", name: "summary", widget: "text" }
+              - { label: "Official application link", name: "link", widget: "string", required: false }
+              - { label: "Verified on (the date you last checked the official page)", name: "verified", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "Official source you checked (example: the provider's website)", name: "source", widget: "string", required: false }
+              - { label: "Scholars Planet Take (2 or 3 honest sentences, optional)", name: "take", widget: "text", required: false }
+              - { label: "Tips to stand out (optional)", name: "tips", widget: "text", required: false }
+              - label: "Frequently asked questions (optional)"
+                name: "faqs"
+                widget: "list"
+                required: false
+                label_singular: "Question"
+                fields:
+                  - { label: "Question", name: "question", widget: "string" }
+                  - { label: "Answer", name: "answer", widget: "text" }
+              - { label: "Full details", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------
+  # OPPORTUNITIES ARCHIVE: older posts. Open one file at a time.
+  # ---------------------------------------------------------------
+  - name: "archive"
+    label: "Opportunities archive (older posts)"
+    description: "Older opportunities, kept here so the new-posts form stays fast. Open one file, edit, then press Save once."
+    folder: "content/archive"
+    extension: "json"
+    format: "json"
+    create: false
+    summary: "{{filename}}"
+    fields:
+      - label: "Opportunities in this file"
+        name: "posts"
+        widget: "list"
+        label_singular: "Opportunity"
+        summary: "{{fields.title}} ({{fields.category}})"
+        collapsed: true
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Web address name (do not change it, so the link stays the same)", name: "slug", widget: "string", required: false }
+          - label: "Category"
+            name: "category"
+            widget: "select"
+            options: ["Scholarship", "Grant", "Fellowship", "Competition", "Skills", "Internship"]
+          - label: "Education level (pick every level that can apply)"
+            name: "level"
+            widget: "select"
+            multiple: true
+            min: 1
+            options: ["Undergraduate", "Postgraduate", "High School"]
+            default: ["Undergraduate"]
+          - { label: "Date posted", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Application deadline (leave empty if there is no fixed deadline)", name: "deadline", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+          - { label: "Short summary (shown on the cards)", name: "summary", widget: "text" }
+          - { label: "Official application link", name: "link", widget: "string", required: false }
+          - { label: "Verified on (the date you last checked the official page)", name: "verified", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+          - { label: "Official source you checked (example: the provider's website)", name: "source", widget: "string", required: false }
+          - { label: "Scholars Planet Take (2 or 3 honest sentences, optional)", name: "take", widget: "text", required: false }
+          - { label: "Tips to stand out (optional)", name: "tips", widget: "text", required: false }
+          - label: "Frequently asked questions (optional)"
+            name: "faqs"
+            widget: "list"
+            required: false
+            label_singular: "Question"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
+          - { label: "Full details", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------
+  # OPPORTUNITIES: ONE AT A TIME
+  # ---------------------------------------------------------------
+  - name: "opportunities"
+    label: "Opportunities (one at a time)"
+    label_singular: "Opportunity"
+    description: "For a single opportunity. To add several together, use Opportunities (many at once)."
+    folder: "content/opportunities"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    summary: "{{title}} ({{category}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["Scholarship", "Grant", "Fellowship", "Competition", "Skills", "Internship"]
+      - label: "Education level (pick every level that can apply)"
+        name: "level"
+        widget: "select"
+        multiple: true
+        min: 1
+        options: ["Undergraduate", "Postgraduate", "High School"]
+        default: ["Undergraduate"]
+      - { label: "Date posted", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}" }
+      - { label: "Application deadline (leave empty if there is no fixed deadline)", name: "deadline", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "Short summary (shown on the cards)", name: "summary", widget: "text" }
+      - { label: "Official application link", name: "link", widget: "string", required: false }
+      - { label: "Verified on (the date you last checked the official page)", name: "verified", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "Official source you checked (example: the provider's website)", name: "source", widget: "string", required: false }
+      - { label: "Scholars Planet Take (2 or 3 honest sentences, optional)", name: "take", widget: "text", required: false }
+      - { label: "Tips to stand out (optional)", name: "tips", widget: "text", required: false }
+      - label: "Frequently asked questions (optional)"
+        name: "faqs"
+        widget: "list"
+        required: false
+        label_singular: "Question"
+        fields:
+          - { label: "Question", name: "question", widget: "string" }
+          - { label: "Answer", name: "answer", widget: "text" }
+      - { label: "Cover image", name: "image", widget: "image", required: false }
+      - { label: "Full details", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------
+  # MATERIALS: MANY AT ONCE
+  # ---------------------------------------------------------------
+  - name: "materials_batch"
+    label: "Materials (many at once)"
+    description: "Add or edit many materials, then press Save once."
+    format: "json"
+    files:
+      - label: "All materials: add or edit many, then Save once"
+        name: "all_materials"
+        file: "_data/batchMaterials.json"
+        fields:
+          - label: "Materials"
+            name: "materials"
+            widget: "list"
+            label_singular: "Material"
+            summary: "{{fields.title}} ({{fields.type}})"
+            add_to_top: true
+            collapsed: true
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Type"
+                name: "type"
+                widget: "select"
+                options: ["Learning platform", "Tool", "Past questions & CBT", "Guide & template", "Other"]
+              - label: "Cost"
+                name: "cost"
+                widget: "select"
+                options: ["Free", "Free to start", "Paid", "Varies"]
+                default: "Free"
+              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Link (full web address, or a path such as /tools/my-tool.html)", name: "link", widget: "string", required: false }
+              - { label: "Display order (smaller numbers show first)", name: "order", widget: "number", value_type: "int", default: 100, required: false }
+
+  # ---------------------------------------------------------------
+  # MATERIALS: ONE AT A TIME
+  # ---------------------------------------------------------------
+  - name: "materials"
+    label: "Materials (one at a time)"
+    label_singular: "Material"
+    folder: "content/materials"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    summary: "{{title}} ({{type}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options: ["Learning platform", "Tool", "Past questions & CBT", "Guide & template", "Other"]
+      - label: "Cost"
+        name: "cost"
+        widget: "select"
+        options: ["Free", "Free to start", "Paid", "Varies"]
+        default: "Free"
+      - { label: "Short description", name: "description", widget: "text" }
+      - { label: "Link (full web address, or a path such as /tools/my-tool.html)", name: "link", widget: "string", required: false }
+      - { label: "Display order (smaller numbers show first)", name: "order", widget: "number", value_type: "int", default: 100, required: false }
+
+  # ---------------------------------------------------------------
+  # BLOG (guides)
+  # ---------------------------------------------------------------
+  - name: "blog"
+    label: "Blog (guides)"
+    label_singular: "Guide"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    summary: "{{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}" }
+      - { label: "Short summary (shown on the card and in Google)", name: "summary", widget: "text" }
+      - { label: "Written by", name: "author", widget: "string", required: false, default: "the Scholars Planet team" }
+      - { label: "Guide text", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------
+  # OUR NUMBERS, EMAIL SIGNUP FORM, SPONSORSHIP DETAILS
+  # ---------------------------------------------------------------
+  - name: "numbers"
+    label: "Our numbers"
+    description: "Update the three numbers shown on the home page and About page. Type the number only, without the plus sign."
+    format: "json"
+    files:
+      - label: "Numbers"
+        name: "our_numbers"
+        file: "_data/stats.json"
+        fields:
+          - { label: "Students reached (example: 3,400)", name: "studentsReached", widget: "string" }
+          - { label: "Benefited from scholarships (example: 2,700)", name: "scholarshipBeneficiaries", widget: "string" }
+          - { label: "Benefited from free digital learning and fellowships (example: 3,000)", name: "learningBeneficiaries", widget: "string" }
+
+  - name: "emailsignup"
+    label: "Email signup form"
+    description: "The EmailOctopus form shown on the home page, the Subscribe page and next to opportunities."
+    format: "json"
+    files:
+      - label: "Email signup"
+        name: "email_signup"
+        file: "_data/email.json"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Short introduction", name: "intro", widget: "text" }
+          - { label: "Form code from EmailOctopus (paste the whole code)", name: "formCode", widget: "text" }
+
+  - name: "sponsorship"
+    label: "Sponsorship details"
+    description: "Shown on the Support us page and as a section on the home page."
+    format: "json"
+    files:
+      - label: "Sponsorship"
+        name: "sponsorship_details"
+        file: "_data/sponsor.json"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Message", name: "message", widget: "text" }
+          - { label: "Bank name", name: "bankName", widget: "string" }
+          - { label: "Account number", name: "accountNumber", widget: "string" }
+          - { label: "Account name", name: "accountName", widget: "string" }
+          - { label: "Contact email", name: "contactEmail", widget: "string" }
+          - { label: "Note shown under the account details", name: "note", widget: "text", required: false }
+
+  - name: "social"
+    label: "Social links"
+    description: "LinkedIn link shown in the footer, menu, home page and reading pages. Leave empty to hide it."
+    format: "json"
+    files:
+      - label: "Social links"
+        name: "social_links"
+        file: "_data/social.json"
+        fields:
+          - { label: "LinkedIn page link", name: "linkedin", widget: "string", required: false }
+
+  # ---------------------------------------------------------------
+  # SITE SETTINGS + ADS
+  # ---------------------------------------------------------------
+  - name: "settings"
+    label: "Site settings"
+    description: "Change contact email, WhatsApp group and social links here."
+    format: "json"
+    files:
+      - label: "Contact details and links"
+        name: "site_settings"
+        file: "_data/site.json"
+        fields:
+          - { label: "Website address (no slash at the end)", name: "url", widget: "string" }
+          - { label: "Site name", name: "name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Contact email", name: "email", widget: "string" }
+          - { label: "WhatsApp channel link", name: "whatsapp", widget: "string" }
+          - { label: "Facebook link", name: "facebook", widget: "string" }
+          - { label: "Instagram link", name: "instagram", widget: "string" }
+          - label: "WhatsApp group links (Group 1, Group 2, Group 3 in order)"
+            name: "groups"
+            widget: "list"
+            field: { label: "Group link", name: "group", widget: "string" }
+
+  - name: "ads"
+    label: "Ads"
+    description: "Choose what appears in each ad space. A space set to Off stays hidden."
+    format: "json"
+    files:
+      - label: "Ad spaces"
+        name: "ad_spaces"
+        file: "_data/ads.json"
+        fields:
+          - { label: "Google AdSense publisher ID (looks like ca-pub-1234567890123456). Leave empty until AdSense approves you", name: "adsensePublisherId", widget: "string", required: false }
+          - label: "Ad spaces"
+            name: "slots"
+            widget: "object"
+            collapsed: false
+            fields:
+              - label: "Home page: below the numbers strip"
+                name: "home_top"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Home page: after the latest opportunities"
+                name: "home_middle"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Opportunities page: above the list"
+                name: "listing_top"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Reading page: above the article"
+                name: "post_top"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Reading page: below the article"
+                name: "post_bottom"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Reading page: side column"
+                name: "post_side"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
+              - label: "Every page: above the footer"
+                name: "footer_top"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "What to show here"
+                    name: "type"
+                    widget: "select"
+                    options: ["Off", "Sponsor banner", "AdSense code"]
+                    default: "Off"
+                  - { label: "Sponsor name (used as the image description)", name: "sponsor", widget: "string", required: false }
+                  - { label: "Sponsor banner image", name: "image", widget: "image", required: false }
+                  - { label: "Where the banner links to", name: "link", widget: "string", required: false }
+                  - { label: "AdSense code (paste the full ad unit code from AdSense)", name: "code", widget: "text", required: false }
