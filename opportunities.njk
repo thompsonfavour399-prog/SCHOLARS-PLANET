@@ -9,7 +9,7 @@ bodyClass: page-listing
 <section class="page-hero">
   <div class="wrap">
     <h1>Opportunities</h1>
-    <p>Sorted by nearest deadline. Closed opportunities stay listed at the end, marked as expired.</p>
+    <p>Sorted by nearest deadline.</p>
   </div>
 </section>
 
@@ -41,8 +41,8 @@ bodyClass: page-listing
       <div class="filter-group" role="group" aria-label="Filter by status">
         <span class="filter-label">Status</span>
         <div class="pills" data-filter="status">
-          <button type="button" class="pill is-active" data-value="all">All</button>
-          <button type="button" class="pill" data-value="open">Open now</button>
+          <button type="button" class="pill" data-value="all">All</button>
+          <button type="button" class="pill is-active" data-value="open">Open now</button>
           <button type="button" class="pill" data-value="expired">Expired</button>
         </div>
       </div>
@@ -50,7 +50,7 @@ bodyClass: page-listing
 
     {{ adSlot(ads, "listing_top") }}
 
-    <p class="result-count" id="result-count" aria-live="polite"></p>
+    
     <div class="grid" id="grid">
       {%- for post in collections.opportunities %}{{ card(post) }}{% endfor %}
     </div>
