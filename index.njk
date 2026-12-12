@@ -10,7 +10,7 @@ bodyClass: page-home
   <div class="wrap hero-in">
     <p class="eyebrow">Scholarships · Grants · Fellowships · Competitions</p>
     <h1>Opening doors to endless possibilities.</h1>
-    <p class="lede">Verified opportunities with real deadlines, free learning resources and award results, all in one place, so no student misses their chance.</p>
+    <p class="lede">Verified scholarships, grants and fellowships with real deadlines, plus free learning resources, all in one place, so no student misses their chance.</p>
     <form class="hero-search" action="/opportunities/" method="get" role="search">
       <svg class="ic"><use href="#i-search"/></svg>
       <input type="search" name="q" placeholder="Search scholarships, grants, competitions…" aria-label="Search opportunities">
@@ -41,7 +41,9 @@ bodyClass: page-home
     <div class="tiles">
       <a class="tile" href="/opportunities/"><svg class="ic ic-xl"><use href="#i-cap"/></svg><h3>Opportunities</h3><p>Scholarships, grants, fellowships and competitions, sorted by nearest deadline and filterable by level.</p><span class="tile-link">Browse <svg class="ic"><use href="#i-arrow"/></svg></span></a>
       <a class="tile" href="/materials/"><svg class="ic ic-xl"><use href="#i-book"/></svg><h3>Materials</h3><p>Free learning platforms, tools and resources to build skills and prepare stronger applications.</p><span class="tile-link">Explore <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="tile" href="/award-notifications/"><svg class="ic ic-xl"><use href="#i-trophy"/></svg><h3>Award Notifications</h3><p>Winners and results of scholarships and essay contests, announced as soon as they are out.</p><span class="tile-link">See results <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      {%- if collections.blog.length %}
+      <a class="tile" href="/blog/"><svg class="ic ic-xl"><use href="#i-book"/></svg><h3>Blog</h3><p>Guides and tips for writing stronger applications.</p><span class="tile-link">Read the guides <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      {%- endif %}
       <a class="tile" href="/saved/"><svg class="ic ic-xl"><use href="#i-bookmark"/></svg><h3>Saved</h3><p>Bookmark opportunities and come back to them later. No account needed.</p><span class="tile-link">Open saved <svg class="ic"><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
@@ -49,9 +51,9 @@ bodyClass: page-home
 
 <section class="section section-alt">
   <div class="wrap">
-    <div class="section-head row"><div><h2>Latest opportunities</h2><p>Nearest deadlines first. Closed opportunities move to the end and are marked as expired.</p></div><a class="link-arrow" href="/opportunities/">View all <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="section-head row"><div><h2>Latest opportunities</h2><p>Nearest deadlines first.</p></div><a class="link-arrow" href="/opportunities/">View all <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="grid" id="home-grid">
-      {%- for post in collections.opportunities | limit(9) %}{{ card(post) }}{% else %}
+      {%- for post in collections.activeOpportunities | limit(9) %}{{ card(post) }}{% else %}
       <div class="empty">New opportunities are added regularly. Join the WhatsApp channel to be first to know.</div>
       {%- endfor %}
     </div>
@@ -60,17 +62,9 @@ bodyClass: page-home
 
 <div class="wrap">{{ adSlot(ads, "home_middle") }}</div>
 
-{%- if collections.awards.length %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head row"><div><h2>Latest award notifications</h2><p>Results and winners.</p></div><a class="link-arrow" href="/award-notifications/">View all <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-    <div class="grid">{%- for a in collections.awards | limit(3) %}{{ awardCard(a) }}{% endfor %}</div>
-  </div>
-</section>
-{%- endif %}
 
 {%- if collections.materials.length %}
-<section class="section {{ 'section-alt' if not collections.awards.length }}">
+<section class="section section-alt">
   <div class="wrap">
     <div class="section-head row"><div><h2>Learning &amp; study materials</h2><p>Build skills and strengthen your applications.</p></div><a class="link-arrow" href="/materials/">View all <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="grid">{%- for m in collections.materials | limit(3) %}{{ materialCard(m) }}{% endfor %}</div>
@@ -92,7 +86,7 @@ bodyClass: page-home
 <section class="story">
   <div class="wrap story-in">
     <h2>Why Scholars Planet exists</h2>
-    <p>Scholars Planet started with Samuel, a student who missed a $1,000 scholarship interview because the email announcing it arrived weeks late and he had no reliable place to check for opportunities in time. We exist so no student misses their chance because information arrived too late, or never arrived at all.</p>
+    <p>Scholars Planet grew out of the story of Samuel, a student who missed a $1,000 scholarship interview because the email announcing it arrived weeks late and he had no reliable place to check for opportunities in time. We exist so no student misses their chance because information arrived too late, or never arrived at all.</p>
     <a class="link-arrow link-arrow-light" href="/about/">Read our story <svg class="ic"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
