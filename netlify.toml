@@ -4,3 +4,21 @@
 
 [build.environment]
   NODE_VERSION = "18"
+
+[[redirects]]
+  from = "/award-notifications"
+  to = "/opportunities/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/award-notifications/*"
+  to = "/opportunities/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed-awards.xml"
+  to = "/feed.xml"
+  status = 301
+  force = true
