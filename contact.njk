@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Contact Us | Scholars Planet
+description: Contact Scholars Planet by email or phone. We are based in Akwa Ibom State, Nigeria.
+permalink: /contact/
+bodyClass: page-listing
+---
+{%- set phones = ["+234 802 280 9982", "+234 816 734 2900"] -%}
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p>Questions, corrections or an opportunity to share? We would love to hear from you.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <div class="contact-card">
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+        <div><dt>Phone</dt><dd>{% for p in phones %}<a href="tel:{{ p | replace(' ', '') }}">{{ p }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+        <div><dt>Location</dt><dd>Akwa Ibom State, Nigeria</dd></div>
+        <div><dt>Response time</dt><dd>We reply within 2 to 3 working days.</dd></div>
+      </dl>
+    </div>
+    <div class="prose">
+      <p>If you spot a mistake in a deadline or requirement, please email us the page address and what needs to change. We will check the official source and correct it.</p>
+      <p>You can also reach us on the <a href="{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp channel</a>, <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a> and <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>{% if social and social.linkedin %}, or <a href="{{ social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}.</p>
+    </div>
+  </div>
+</section>
