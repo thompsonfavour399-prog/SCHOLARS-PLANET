@@ -18,6 +18,11 @@ module.exports = class {
         link: (d) => d.item.link,
         slug: (d) => d.item.slug,
         postedDate: (d) => d.item.date,
+        verified: (d) => d.item.verified,
+        source: (d) => d.item.source,
+        take: (d) => d.item.take,
+        tips: (d) => d.item.tips,
+        faqs: (d) => d.item.faqs,
       },
     };
   }
