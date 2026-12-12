@@ -1,6 +1,8 @@
 const { DateTime } = require("luxon");
 const fs = require("fs");
 const path = require("path");
+const markdownIt = require("markdown-it");
+const mdRender = markdownIt({ html: true, linkify: true });
 
 /* ---------- helpers ---------- */
 function ymd(v) {
@@ -78,6 +80,8 @@ function batchItems() {
       slug, title: String(p.title).trim(), category: String(p.category || "Scholarship"),
       level: asArray(p.level), date: ymd(p.date) || today, deadline: ymd(p.deadline),
       summary: String(p.summary || ""), link: String(p.link || ""), body: String(p.body || ""),
+      verified: ymd(p.verified), source: String(p.source || ""), take: String(p.take || ""), tips: String(p.tips || ""),
+      faqs: Array.isArray(p.faqs) ? p.faqs.filter((f) => f && f.question).map((f) => ({ question: String(f.question), answer: String(f.answer || "") })) : [],
     });
   });
   return out;
@@ -102,6 +106,7 @@ function mdSlugs(dir) {
 }
 /* ---------- "many at once" award notifications (_data/batchAwards.json) ---------- */
 function batchAwards() {
+  return []; // the Award Notifications section has been removed
   const raw = readJSON("batchAwards.json");
   const posts = Array.isArray(raw.posts) ? raw.posts : [];
   const used = mdSlugs("awards");
@@ -135,6 +140,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("batchAwardPages", () => batchAwards());
   eleventyConfig.addGlobalData("batchOpportunities", () => batchItems());
   eleventyConfig.ignores.add("README.md");
+  eleventyConfig.ignores.add("content/awards/**");
   eleventyConfig.ignores.add("node_modules/**");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("admin");
@@ -219,6 +225,9 @@ module.exports = function (eleventyConfig) {
     return fromFiles.concat(fromBatch).filter((i) => i.data.title).sort((a, b) => b.date - a.date);
   }
   eleventyConfig.addCollection("materials", (api) => buildMaterials(api));
+  eleventyConfig.addCollection("blog", (api) =>
+    api.getFilteredByGlob("content/blog/*.md").sort((a, b) => b.date - a.date)
+  );
   eleventyConfig.addCollection("awards", (api) => buildAwards(api));
   // plain lists for the admin WhatsApp summaries
   eleventyConfig.addCollection("materialsIndex", (api) =>
@@ -242,6 +251,7 @@ module.exports = function (eleventyConfig) {
 
   /* ---------- filters ---------- */
   eleventyConfig.addFilter("asArray", asArray);
+  eleventyConfig.addFilter("markdownify", (s) => mdRender.render(String(s || "")));
   eleventyConfig.addFilter("ymd", ymd);
   eleventyConfig.addFilter("lower", (s) => String(s || "").toLowerCase());
   eleventyConfig.addFilter("levelTokens", (arr) => asArray(arr).map(slugToken).join(" "));
