@@ -19,6 +19,11 @@ eleventyExcludeFromCollections: true
 {%- for post in collections.opportunities %}
   <url><loc>{{ site.url }}{{ post.url }}</loc></url>
 {%- endfor %}
+{%- for m in collections.materials %}
+{%- if m.url %}
+  <url><loc>{{ site.url }}{{ m.url }}</loc></url>
+{%- endif %}
+{%- endfor %}
 {%- for b in collections.blog %}
   <url><loc>{{ site.url }}{{ b.url }}</loc></url>
 {%- endfor %}

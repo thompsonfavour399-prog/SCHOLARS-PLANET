@@ -43,3 +43,6 @@ The admin page now copies what you type to your phone as you go. After a refresh
 - New pages: Contact, Disclaimer, How we verify. About names the co-founders.
 - New optional fields on opportunities: Verified on, Source checked, Scholars Planet Take, Tips and FAQs.
 - New Blog section. The Blog link appears in the menu once you publish the first guide.
+
+## Update v13 (Materials as full articles)
+Materials can now have a full article and their own page, like opportunities. Add the article text in "Materials (many at once)" or "Materials (one at a time)". A material without an article keeps linking straight to its website, so there are no thin pages.

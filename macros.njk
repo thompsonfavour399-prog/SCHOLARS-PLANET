@@ -23,7 +23,7 @@
 {% endmacro %}
 
 {% macro materialCard(item) %}
-{%- set href = item.data.link %}
+{%- set href = item.url or item.data.link %}
 {%- set cost = item.data.cost or 'Free' %}
 {%- set costText = 'Free resource' if cost == 'Free' else ('Free to start' if cost == 'Free to start' else ('Paid' if cost == 'Paid' else 'Check cost on site')) %}
 {%- set costClass = 'deadline-free' if (cost == 'Free' or cost == 'Free to start') else ('deadline-paid' if cost == 'Paid' else 'deadline-varies') %}
@@ -33,7 +33,7 @@
   <p class="card-text">{{ item.data.description }}</p>
   <div class="card-foot">
     <span class="deadline {{ costClass }}">{{ costText }}</span>
-    {% if href %}<span class="card-link">Open <svg class="ic"><use href="#i-arrow"/></svg></span>{% endif %}
+    {% if href %}<span class="card-link">{{ 'Read more' if item.url else 'Open' }} <svg class="ic"><use href="#i-arrow"/></svg></span>{% endif %}
   </div>
 </article>
 {% endmacro %}

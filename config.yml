@@ -182,8 +182,10 @@ collections:
                 widget: "select"
                 options: ["Free", "Free to start", "Paid", "Varies"]
                 default: "Free"
-              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Short summary (shown on the card)", name: "description", widget: "text" }
               - { label: "Link (full web address, or a path such as /tools/my-tool.html)", name: "link", widget: "string", required: false }
+              - { label: "Web address name (leave empty for new items, do not change it later)", name: "slug", widget: "string", required: false }
+              - { label: "Full article (optional, write the full guide here)", name: "body", widget: "text", required: false }
               - { label: "Display order (smaller numbers show first)", name: "order", widget: "number", value_type: "int", default: 100, required: false }
 
   # ---------------------------------------------------------------
@@ -208,8 +210,9 @@ collections:
         widget: "select"
         options: ["Free", "Free to start", "Paid", "Varies"]
         default: "Free"
-      - { label: "Short description", name: "description", widget: "text" }
+      - { label: "Short summary (shown on the card)", name: "description", widget: "text" }
       - { label: "Link (full web address, or a path such as /tools/my-tool.html)", name: "link", widget: "string", required: false }
+      - { label: "Full article (write the full guide here)", name: "body", widget: "markdown", required: false }
       - { label: "Display order (smaller numbers show first)", name: "order", widget: "number", value_type: "int", default: 100, required: false }
 
   # ---------------------------------------------------------------

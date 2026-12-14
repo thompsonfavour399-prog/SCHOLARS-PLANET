@@ -368,7 +368,7 @@
       return types.map(function (t) {
         var items = mats.filter(function (m) { return m.type === t; });
         var lines = items.map(function (m, i) {
-          return (i + 1) + '. ' + m.title + '\nLink: ' + absLink(m.link) + '\nCost: ' + (COST_TEXT[m.cost] || m.cost || 'Free');
+          return (i + 1) + '. ' + m.title + '\nLink: ' + (m.url ? siteInfo.url + m.url : absLink(m.link)) + '\nCost: ' + (COST_TEXT[m.cost] || m.cost || 'Free');
         });
         return { title: t, text: t.toUpperCase() + '\n\n' + lines.join('\n\n') };
       });

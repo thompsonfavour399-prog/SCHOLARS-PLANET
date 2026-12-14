@@ -127,17 +127,34 @@ function batchAwards() {
 function batchMaterials() {
   const raw = readJSON("batchMaterials.json");
   const list = Array.isArray(raw.materials) ? raw.materials : [];
+  const batchTitles = new Set(list.map((m) => String((m && m.title) || "").trim().toLowerCase()));
+  // web addresses already used by single markdown materials (ones hidden by a same-title batch item are free)
+  const used = new Set();
+  try {
+    const dir = path.join(__dirname, "content", "materials");
+    fs.readdirSync(dir).filter((f) => f.endsWith(".md")).forEach((f) => {
+      const t = (fs.readFileSync(path.join(dir, f), "utf8").match(/^title:\s*(.+)$/m) || [])[1];
+      const key = t ? t.replace(/^["']|["']$/g, "").trim().toLowerCase() : "";
+      if (!batchTitles.has(key)) used.add(f.replace(/\.md$/, ""));
+    });
+  } catch (e) {}
   return list
     .filter((m) => m && String(m.title || "").trim())
-    .map((m) => ({
-      title: String(m.title).trim(), type: String(m.type || "Other"),
-      description: String(m.description || ""), link: String(m.link || ""),
-      cost: String(m.cost || "Free"), order: Number(m.order ?? 100),
-    }));
+    .map((m) => {
+      const body = String(m.body || "");
+      const slug = uniqueSlug(slugify(m.slug) || slugify(m.title) || "material", used);
+      return {
+        title: String(m.title).trim(), type: String(m.type || "Other"),
+        description: String(m.description || ""), link: String(m.link || ""),
+        cost: String(m.cost || "Free"), order: Number(m.order ?? 100),
+        slug, body, url: body.trim() ? `/materials/${slug}/` : null,
+      };
+    });
 }
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("batchAwardPages", () => batchAwards());
+  eleventyConfig.addGlobalData("batchMaterialPages", () => batchMaterials().filter((m) => m.url));
   eleventyConfig.addGlobalData("batchOpportunities", () => batchItems());
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add("content/awards/**");
@@ -195,14 +212,14 @@ module.exports = function (eleventyConfig) {
   // If both have the same title, the "many at once" version wins.
   function buildMaterials(api) {
     const fromBatch = batchMaterials().map((m) => ({
-      url: null, fileSlug: slugify(m.title), date: new Date(),
+      url: m.url, fileSlug: m.slug, date: new Date(),
       data: { title: m.title, type: m.type, description: m.description, link: m.link, cost: m.cost, order: m.order },
     }));
     const taken = new Set(fromBatch.map((m) => m.data.title.toLowerCase()));
     const fromFiles = api.getFilteredByGlob("content/materials/*.md")
       .filter((i) => i.data.title && !taken.has(String(i.data.title).toLowerCase()))
       .map((i) => ({
-        url: null, fileSlug: i.fileSlug, date: i.date,
+        url: i.url || null, fileSlug: i.fileSlug, date: i.date,
         data: {
           title: i.data.title, type: i.data.type || "Other", description: i.data.description || "",
           link: i.data.link || "", cost: i.data.cost || "Free", order: Number(i.data.order ?? 100),
@@ -231,7 +248,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addCollection("awards", (api) => buildAwards(api));
   // plain lists for the admin WhatsApp summaries
   eleventyConfig.addCollection("materialsIndex", (api) =>
-    buildMaterials(api).map((m) => ({ title: m.data.title, type: m.data.type, cost: m.data.cost, link: m.data.link }))
+    buildMaterials(api).map((m) => ({ title: m.data.title, type: m.data.type, cost: m.data.cost, link: m.data.link, url: m.url }))
   );
   eleventyConfig.addCollection("awardsIndex", (api) =>
     buildAwards(api).map((a) => ({ title: a.data.title, type: a.data.type, url: a.url, date: ymd(a.date) }))
@@ -251,6 +268,7 @@ module.exports = function (eleventyConfig) {
 
   /* ---------- filters ---------- */
   eleventyConfig.addFilter("asArray", asArray);
+  eleventyConfig.addFilter("relatedMaterials", (list, url, n) => (list || []).filter((i) => i.url && i.url !== url).slice(0, n || 4));
   eleventyConfig.addFilter("markdownify", (s) => mdRender.render(String(s || "")));
   eleventyConfig.addFilter("ymd", ymd);
   eleventyConfig.addFilter("lower", (s) => String(s || "").toLowerCase());
